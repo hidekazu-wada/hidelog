@@ -8,7 +8,6 @@ import { unified } from '@astrojs/markdown-remark'
 import rehypeFigureTitle from 'rehype-figure-title'
 import { rehypeAccessibleEmojis } from 'rehype-accessible-emojis'
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
-import { remarkModifiedTime } from './src/plugins/remark-modified-time.mjs'
 
 // https://astro.build/config
 export default defineConfig({
@@ -36,7 +35,7 @@ export default defineConfig({
 	markdown: {
 		// Astro 7 の既定の処理系（Sätteri）では remark/rehype が動かないので unified を明示する
 		processor: unified({
-			remarkPlugins: [remarkReadingTime, remarkModifiedTime],
+			remarkPlugins: [remarkReadingTime],
 			rehypePlugins: [rehypeFigureTitle, rehypeAccessibleEmojis],
 		}),
 	},

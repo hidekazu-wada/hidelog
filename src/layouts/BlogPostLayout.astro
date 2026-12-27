@@ -12,6 +12,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 	headings: MarkdownHeading[]
 	slug: string
 	remarkPluginFrontmatter: Record<string, string>
+	filePath?: string
 }
 
 const {
@@ -23,6 +24,7 @@ const {
 	headings,
 	slug,
 	remarkPluginFrontmatter,
+	filePath,
 	category,
 	ctaTitle,
 	ctaDescription,
@@ -34,6 +36,7 @@ import BaseLayout from './BaseLayout.astro'
 import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 import CategoryCTA from '../components/CategoryCTA.astro'
+import { getLastModified } from '../lib/last-modified'
 
 // 内容キャッシュに古い英語表記（"3 min read"）が残っていても日本語で出すため、数字だけ取り出す
 const readingMinutes = String(remarkPluginFrontmatter.minutesRead ?? '').match(
@@ -46,7 +49,8 @@ const blogImages = import.meta.glob<{ default: ImageMetadata }>(
 
 const coverImagePath = `/src/assets/blogimages/${slug}/cover.jpg`
 
-const lastModified = dayjs(remarkPluginFrontmatter.lastModified)
+// 内容キャッシュに残らないよう、記事の変換（remark）ではなくページを作るたびに引く
+const lastModified = dayjs(getLastModified(filePath) ?? updatedDate ?? pubDate)
 	.utc()
 	.format('D MMM YYYY')
 

@@ -32,6 +32,7 @@ const { Content, remarkPluginFrontmatter } = await render(post)
 	headings={headings}
 	slug={slug}
 	remarkPluginFrontmatter={remarkPluginFrontmatter}
+	filePath={post.filePath}
 >
 	<Content />
 </BlogPostLayout>
