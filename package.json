@@ -23,14 +23,14 @@
 		"@fontsource-variable/jetbrains-mono": "^5.1.2",
 		"@fontsource/silkscreen": "^5.0.18",
 		"@iconify-json/mdi": "^1.1.66",
-		"@tailwindcss/vite": "^4.1.12",
-		"astro": "^7.4.1",
+		"@tailwindcss/vite": "^4.1.18",
+		"astro": "^7.4.13",
 		"astro-icon": "^1.1.0",
 		"dayjs": "^1.11.13",
 		"mdast-util-to-string": "^4.0.0",
 		"reading-time": "^1.5.0",
 		"rehype-figure-title": "^1.0.0",
-		"tailwindcss": "^4.1.12",
+		"tailwindcss": "^4.1.18",
 		"typescript": "^5.3.2"
 	},
 	"devDependencies": {
@@ -48,5 +48,14 @@
 		"rehype-accessible-emojis": "^0.3.2",
 		"typescript-eslint": "^8.39.1"
 	},
-	"packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
+	"packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
+	"overrides": {
+		"svgo": {
+			"css-select": "^7.0.0",
+			"css-what": "^8.1.0"
+		},
+		"@tailwindcss/typography": {
+			"postcss-selector-parser": "^6.1.6"
+		}
+	}
 }
