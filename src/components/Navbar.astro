@@ -3,20 +3,9 @@ import NavbarLink from './NavbarLink.astro'
 import { Icon } from 'astro-icon/components'
 import ThemeSelector from './ThemeSelector.astro'
 import { SITE_BASE, Categories, type CategorySlug } from '../consts'
+import { normalizeHref } from '../lib/normalize-href'
 import { getCollection } from 'astro:content'
 import LogoSVG from '../assets/logo.svg'
-
-const normalizeHref = (url: string) => {
-	const base = SITE_BASE.endsWith('/') ? SITE_BASE.slice(0, -1) : SITE_BASE
-	const hasBase = Boolean(base)
-
-	if (!url || url === '/') {
-		return hasBase ? `${base}/` : '/'
-	}
-
-	const sanitizedPath = url.startsWith('/') ? url.slice(1) : url
-	return hasBase ? `${base}/${sanitizedPath}` : `/${sanitizedPath}`
-}
 
 // 記事のあるカテゴリーのスラッグを取得
 const allPosts = await getCollection('blog', ({ data }) => data.draft !== true)

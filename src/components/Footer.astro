@@ -1,5 +1,6 @@
 ---
 import { SocialLinks, WebsiteLinks } from '../consts'
+import { normalizeHref } from '../lib/normalize-href'
 import LogoSVG from '../assets/logo.svg'
 import { Icon } from 'astro-icon/components'
 
@@ -22,7 +23,7 @@ const today = new Date()
 					WebsiteLinks.filter((link) => link.name !== 'ホーム').map((link) => (
 						<a
 							class="text-lg"
-							href={link.url}
+							href={normalizeHref(link.url)}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -31,7 +32,7 @@ const today = new Date()
 					))
 				}
 				<a
-					href="rss.xml"
+					href={normalizeHref('rss.xml')}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="text-lg"
